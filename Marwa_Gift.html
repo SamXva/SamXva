@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مروتي الحبيبة 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 20, 147, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: 2.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            animation: slideDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-weight: 600;
+            animation: slideDown 1.2s ease-out;
+        }
+
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            animation: slideDown 1.4s ease-out;
+        }
+
+        .heart {
+            font-size: 2em;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        .heart:nth-child(1) { animation-delay: 0s; }
+        .heart:nth-child(2) { animation-delay: 0.2s; }
+        .heart:nth-child(3) { animation-delay: 0.4s; }
+        .heart:nth-child(4) { animation-delay: 0.6s; }
+        .heart:nth-child(5) { animation-delay: 0.8s; }
+
+        .message-intro {
+            font-size: 1.1em;
+            color: #333;
+            margin: 30px 0;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out 2s forwards;
+        }
+
+        .button-container {
+            margin: 40px 0;
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 3s forwards;
+        }
+
+        .love-button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .love-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.6);
+        }
+
+        .love-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        .main-message {
+            display: none;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 20, 147, 0.2);
+        }
+
+        .main-message.show {
+            display: block;
+        }
+
+        .message-text {
+            font-size: 1.05em;
+            color: #333;
+            line-height: 2;
+            text-align: justify;
+            margin: 20px 0;
+            min-height: 300px;
+        }
+
+        .message-line {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+            margin: 15px 0;
+            color: #764ba2;
+            font-weight: 500;
+        }
+
+        .final-message {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.1), rgba(255, 105, 180, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(255, 20, 147, 0.3);
+        }
+
+        .final-message.show {
+            display: block;
+        }
+
+        .final-text {
+            font-size: 1.15em;
+            color: #764ba2;
+            line-height: 2;
+            font-weight: 600;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .float-heart {
+            position: absolute;
+            font-size: 2em;
+            animation: floatUp 4s ease-in infinite;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff69b4, transparent);
+            margin: 30px 0;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 150%;
+            }
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .pulse-heart {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .main-title {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            .message-text {
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1 class="main-title">مروتي الحبيبة ❤️</h1>
+            <p class="subtitle">كل سنة وأنتِ طيبة يا حبيبتي</p>
+            
+            <div class="hearts-container">
+                <span class="heart">💕</span>
+                <span class="heart">💋</span>
+                <span class="heart">💕</span>
+                <span class="heart">💋</span>
+                <span class="heart">💕</span>
+            </div>
+
+            <p class="message-intro">كل سنة وأنتِ معايا يا حبيبتي... 🌹</p>
+
+            <div class="button-container">
+                <button class="love-button" onclick="showMessage()">دوسي هنا يا حبيبتي 💕</button>
+            </div>
+
+            <div class="main-message" id="mainMessage">
+                <div class="divider"></div>
+                <div class="message-text" id="messageText"></div>
+                <button class="love-button" onclick="showFinal()" style="margin-top: 30px;">دوسي هنا يا مرمر 💋</button>
+            </div>
+
+            <div class="final-message" id="finalMessage">
+                <div class="divider"></div>
+                <div class="final-text" id="finalText"></div>
+                <div class="hearts-container" style="margin-top: 30px;">
+                    <span class="heart pulse-heart">💕</span>
+                    <span class="heart pulse-heart">💋</span>
+                    <span class="heart pulse-heart">💕</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Main message text with timing
+        const mainMessageContent = [
+            "حبيبتي أنا عارف إني بقالي كتير ما بعمل حاجات ليكِ زي دي...",
+            "وكل شويّة اتخانق معاكِ في حاجات...",
+            "وبنعمل مشكلة كل شويّة...",
+            "بس أنا أقسم بالله العظيم ما بحب غيرك...",
+            "ولا عايز غيرك في حياتي...",
+            "عمري كلو وحتى واحنا متخانقين...",
+            "أنا بموت فيكِ وبعشقك...",
+            "وما قادر أعيش بدونك...",
+            "لأنك الحياة ليّا كلها... 💕",
+            "",
+            "عايز أقولك متزعليش مني يا حبيبتي...",
+            "لما بتعصب شويّة أنتِ بتستحمليني...",
+            "عارف حقك عليّا...",
+            "وأنتِ فوق راسي والله وتاج راسي...",
+            "وأنا بحبك أوي ما بحب قدك...",
+            "ولا بحب حد غيرك...",
+            "أنتِ كل حاجة حلوة في حياتي... 💋",
+            "",
+            "ربنا أداهاني ياكِ...",
+            "وربنا يخليكِ ليّا يا حبيبتي...",
+            "أنا قولت أعملك مفاجأة حلوة...",
+            "أول ما تصحي أنتِ...",
+            "وحشتيني أوي...",
+            "وما قادر أبطل التفكير فيكِ...",
+            "لأنك وحشاني... 💕",
+            "",
+            "وعايز أفضل أحب فيكِ...",
+            "وأقولك كلام حلو كتير جواياه...",
+            "وأبوسك وأحضنك...",
+            "وأسمع صوتك...",
+            "لأنك وحشاني بحبك أوي يا مروتي... 💋❤️"
+        ];
+
+        const finalMessageContent = [
+            "كل سنة وأنتِ معايا يا حبيبتي... 💕",
+            "وكل سنة وأنتِ طيبة يا رقيقة القلب...",
+            "وكل سنة وأنتِ في حياتي...",
+            "وكل سنة وأنتِ نور عيني...",
+            "ربنا يخليكِ ليّا يا أجمل حاجة في حياتي... 🌹💋❤️"
+        ];
+
+        let messageShown = false;
+        let finalShown = false;
+
+        function showMessage() {
+            if (messageShown) return;
+            messageShown = true;
+            
+            const messageDiv = document.getElementById('mainMessage');
+            const messageText = document.getElementById('messageText');
+            messageDiv.classList.add('show');
+            
+            let delay = 0;
+            mainMessageContent.forEach((line, index) => {
+                const lineDiv = document.createElement('div');
+                lineDiv.className = 'message-line';
+                lineDiv.textContent = line;
+                lineDiv.style.animationDelay = delay + 's';
+                messageText.appendChild(lineDiv);
+                
+                // Calculate read time based on line length
+                const readTime = Math.max(2, (line.length / 15) + 1);
+                delay += readTime;
+            });
+
+            // Add button animation delay
+            setTimeout(() => {
+                document.querySelectorAll('.love-button')[1].style.animation = 'slideUp 0.6s ease-out forwards';
+            }, delay * 1000);
+
+            createFloatingHearts();
+        }
+
+        function showFinal() {
+            if (finalShown) return;
+            finalShown = true;
+            
+            const finalDiv = document.getElementById('finalMessage');
+            const finalText = document.getElementById('finalText');
+            finalDiv.classList.add('show');
+            
+            finalMessageContent.forEach((line, index) => {
+                setTimeout(() => {
+                    const p = document.createElement('p');
+                    p.style.opacity = '0';
+                    p.style.animation = 'fadeIn 0.8s ease-out forwards';
+                    p.textContent = line;
+                    finalText.appendChild(p);
+                }, index * 800);
+            });
+
+            createFloatingHearts();
+        }
+
+        function createFloatingHearts() {
+            const hearts = ['💕', '💋', '❤️', '💕', '💋'];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'float-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.bottom = '-50px';
+                    heart.style.fontSize = (1 + Math.random() * 1.5) + 'em';
+                    heart.style.animation = `floatUp ${3 + Math.random() * 2}s ease-in infinite`;
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 8000);
+                }, i * 300);
+            }
+        }
+
+        // Add some initial floating hearts
+        window.addEventListener('load', () => {
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
